@@ -4,5 +4,11 @@ Here I'm just waiting for the aligned BAMs from bcbio-nextgen to start playing. 
 
 In sum, the software I want to test are:
 
+* XHMM
+* Excavator
+* CNVKit
+* CNVnator
+* CODEX
+* CopywriteR
 
 There's also CONIFER, but most review papers don't have it in great light, and the code is a bit old. In fact, it's breaking because pyTables changes its naming convention from camel to _, and it totally breaks CONIFER. I fixed that, but other things are still breaking. So, for now I'll skip CONIFER.
