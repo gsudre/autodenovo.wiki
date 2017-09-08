@@ -1,0 +1,5 @@
+*09/08/2017*
+
+This is going well, but it takes a while to run. There is a challenge in running single/joint/batch calling in all subjects, so I'll see if that works. I want to check the differences.
+
+But the main problem here is our data, which has several lanes for each sample. I converted from aligned sample BAM to 2 (paired) VCFs, but Jenny mentioned in an e-mail that it might be better to go from the lane bams back to VCF. So I need to redo that, and see how to best specify all these variables in bcbio-gen (i.e. multiple VCF files, lane ID, sample ID, etc).
