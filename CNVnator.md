@@ -28,7 +28,7 @@ cnvnator -root out.root -stat 100
 cnvnator -root out.root -partition 100 > cnvnator_calls.txt
 ```
 
-And this is it... 
+And this is it... note that calling the CNVs takes 2 threads, but not too much memory. Just a long time...
 
 The 100 number was just so we could keep going, but I need to figure it out later! Also, I will need to include more symlinks above if I want to play with anything other than those chromosomes.
 
