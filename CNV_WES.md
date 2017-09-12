@@ -7,7 +7,7 @@ In sum, the software I want to test are:
 * XHMM: http://atgu.mgh.harvard.edu/xhmm/tutorial.shtml
 * [[Excavator|excavator]]: https://sourceforge.net/projects/excavatortool/
 * CNVKit: https://cnvkit.readthedocs.io/en/stable/
-* CNVnator: https://github.com/abyzovlab/CNVnator
+* [[CNVnator|CNVnator]]: https://github.com/abyzovlab/CNVnator
 * CODEX: https://github.com/yuchaojiang/CODEX
 * CopywriteR (formerly ENCODER): https://github.com/PeeperLab/CopywriteR
 
