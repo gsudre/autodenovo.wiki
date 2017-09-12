@@ -5,7 +5,7 @@ Here I'm just waiting for the aligned BAMs from bcbio-nextgen to start playing. 
 In sum, the software I want to test are:
 
 * XHMM: http://atgu.mgh.harvard.edu/xhmm/tutorial.shtml
-* Excavator: https://sourceforge.net/projects/excavatortool/
+* [[Excavator|excavator]]: https://sourceforge.net/projects/excavatortool/
 * CNVKit: https://cnvkit.readthedocs.io/en/stable/
 * CNVnator: https://github.com/abyzovlab/CNVnator
 * CODEX: https://github.com/yuchaojiang/CODEX
