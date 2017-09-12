@@ -8,3 +8,6 @@ Running it looks quite easy:
 module load cnvnator
 cnvnator -root out.root -tree project2/final/CCGO_800818/CCGO_800818-ready.bam
 ```
+
+It takes only one thread, but 7Gb of memory. So, we can easy swarm it later.
+
