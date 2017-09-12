@@ -29,7 +29,8 @@ And this is it...
 The 100 number was just so we could keep going, but I need to figure it out later! Also, I will need to include more symlinks above if I want to play with anything other than those chromosomes.
 
 
-# TODO
+## TODO
+* figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
 * should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
 * do I want to play only with the usual chromossomes or the rest of the hg38 stuff as well?
 
