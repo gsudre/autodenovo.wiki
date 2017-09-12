@@ -8,3 +8,9 @@ module load samtools
 ```
 
 Now, unfortunately this one needs hg19... in fact I don't even know where I'd add hg38 to it. I'll contact the author about how to generate the uniqueome file for hg38, as this would be the only tool that would run with hg19, and I don't want to realign all BAMS for that.
+
+Nevermind, looking at the discussion section I should be using EXCAVATOR2tool instead... https://sourceforge.net/projects/excavator2tool/
+
+I still needed to get a .bed file for our kit (SeqCap EZ Exome + UTR lib, so I got it from here: http://sequencing.roche.com/products/nimblegen-seqcap-target-enrichment/seqcap-ez-system/seqcap-ez-exome-v3.html
+
+the issue there is the file is on hg19, and again, I don't want to realign everything. So, let's convert it to hg38.
