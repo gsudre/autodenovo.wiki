@@ -10,3 +10,9 @@ And of course, I'm having issues with the data I'm dealing with.
  * [Data issues](data)
 
 I plan to describe these issues here, and go along with actual issue tickets in the appropriate tab, so that I can keep track of what still needs to be done. 
+
+*09/12/2017*
+
+Today I got to thinking about where I should spend most of my time. The main goal of this project is to apply it to the quartet WES data I'm waiting to arrive from the sequencing center. Although I assume we'll have genotyping data with it (similar to the test data I'm using now), and that I'll have to re-align everything, starting from lane BAMs, according to GATK best practices, I don't know any of that for sure. The only things I know is that I'll need to be able to run a denovo analysis on the WES data I get.
+
+So, I'll focus on making sure I can do that, using the SNP/indel arm, and also the CNV/WES arm. Ben also asked me to explore some of the PSST scripts that look into multiple variants related to an outcome. So, I'll focus on those topics, and wait to do more on the re-alignment and genotyping front later.    
