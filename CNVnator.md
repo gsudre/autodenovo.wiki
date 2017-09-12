@@ -38,7 +38,7 @@ Something else to keep in mind is that we should be able to do this in single tr
 * figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
 * should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
 * do I want to play only with the usual chromossomes or the rest of the hg38 stuff as well?
-
+* run the procedure above with a few quartets to figure out denovo mutations
 
 
 
