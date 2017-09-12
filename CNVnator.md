@@ -2,12 +2,37 @@
 
 Started playing with CNVnator today. The first thing I noticed is that it's not set up to work with hg38. I'll keep working on hg18, but we'll need to convert it later. Actually, this might not matter, as we might be able to not specify the genome option and get the positional information from the BAM headers.
 
-Running it looks quite easy:
+Running the first step looks quite easy:
 
 ```bash
 module load cnvnator
-cnvnator -root out.root -tree project2/final/CCGO_800818/CCGO_800818-ready.bam
+cnvnator -unique -root out.root -tree project2/final/CCGO_800818/CCGO_800818_ready.bam
 ```
 
-It takes only one thread, but 7Gb of memory. So, we can easy swarm it later.
+It takes only one thread, but 13Gb of memory. So, we can easy swarm it later. Note that the bin size varies according to data quality, coverage, and read length. But, assuming homogeneous quality and length, we can specify bin size based on our estimated coverage. We need to estimate coverage for XHMM, but for now let's use whatever 
+
+Also, we can/should merge the output for different participants, before calling any of the stats below. However, we won't be able to specify different bin sizes i we merge files... 
+
+Then we need some more prep:
+
+```bash
+for i in {1..22}; do ln -s /fdb/ensembl/pub/release-77/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.${i}.fa chr${i}.fa; done
+for i in X Y; do ln -s /fdb/ensembl/pub/release-77/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.${i}.fa chr${i}.fa; done
+
+cnvnator -root out.root -his 100
+cnvnator -root out.root -stat 100
+cnvnator -root out.root -partition 100 > cnvnator_calls.txt
+```
+
+And this is it... 
+
+The 100 number was just so we could keep going, but I need to figure it out later! Also, I will need to include more symlinks above if I want to play with anything other than those chromosomes.
+
+
+# TODO
+* should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
+* do I want to play only with the usual chromossomes or the rest of the hg38 stuff as well?
+
+
+
 
