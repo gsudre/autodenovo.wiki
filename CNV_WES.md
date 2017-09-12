@@ -16,3 +16,5 @@ There's also CONIFER, but most review papers don't have it in great light, and t
 *09/12/2017*
 
 It looks like XHMM has been used for denovo research in its papers (http://onlinelibrary.wiley.com/doi/10.1002/0471142905.hg0723s81/pdf, http://www.cell.com/ajhg/pdf/S0002-9297(12)00417-X.pdf), so we can potentially just adapt that analysis/protocol to the other tools as well? The question here is whether we should get a consensus across tools first, and then filter for denovo properties, or filter within tool and then check for consensus...
+
+I also just ran into this tool (cnvScan, https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-2374-2, https://github.com/PubuduSaneth/cnvScan/wiki/cnvScan-implementation), which does a lot of what I was thinking of doing. Might be worth using that instead, or at least reading more about it and seeing how I can add to it (possible more callers?).
