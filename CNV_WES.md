@@ -12,3 +12,7 @@ In sum, the software I want to test are:
 * CopywriteR (formerly ENCODER): https://github.com/PeeperLab/CopywriteR
 
 There's also CONIFER, but most review papers don't have it in great light, and the code is a bit old. In fact, it's breaking because pyTables changes its naming convention from camel to _, and it totally breaks CONIFER. I fixed that, but other things are still breaking. So, for now I'll skip CONIFER.
+
+*09/12/2017*
+
+It looks like XHMM has been used for denovo research in its papers (http://onlinelibrary.wiley.com/doi/10.1002/0471142905.hg0723s81/pdf, http://www.cell.com/ajhg/pdf/S0002-9297(12)00417-X.pdf), so we can potentially just adapt that analysis/protocol to the other tools as well? The question here is whether we should get a consensus across tools first, and then filter for denovo properties, or filter within tool and then check for consensus...
