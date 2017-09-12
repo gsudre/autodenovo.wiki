@@ -16,8 +16,12 @@ Also, we can/should merge the output for different participants, before calling 
 Then we need some more prep:
 
 ```bash
-for i in {1..22}; do ln -s /fdb/ensembl/pub/release-77/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.${i}.fa chr${i}.fa; done
-for i in X Y; do ln -s /fdb/ensembl/pub/release-77/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.${i}.fa chr${i}.fa; done
+for i in {1..22}; do
+   ln -s /fdb/ensembl/pub/release-77/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.${i}.fa chr${i}.fa;
+done
+for i in X Y; do
+   ln -s /fdb/ensembl/pub/release-77/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.${i}.fa chr${i}.fa;
+done
 
 cnvnator -root out.root -his 100
 cnvnator -root out.root -stat 100
@@ -28,6 +32,7 @@ And this is it...
 
 The 100 number was just so we could keep going, but I need to figure it out later! Also, I will need to include more symlinks above if I want to play with anything other than those chromosomes.
 
+Something else to keep in mind is that we should be able to do this in single trios/quartets, so we don't necessarily need to use the power of all samples to do anything other than when computing the differences between affected and non-affected sibling. True, it might help figuring out CNVs if we use all samples at the same time when calling variants, but we technically shouldn't need it.
 
 ## TODO
 * figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
