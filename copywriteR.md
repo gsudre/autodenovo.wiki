@@ -11,3 +11,5 @@ sample.control <- data.frame(samples, controls)
 preCopywriteR('/data/NCR_SBRB/fake_trios/copywriter', 5000, 'hg38', prefix = "chr")
 CopywriteR(sample.control, '/data/NCR_SBRB/fake_trios/copywriter/', '/data/NCR_SBRB/fake_trios/copywriter/hg38_5kb_chr/', bp.param)
 ```
+
+For reference, here's the vignette: https://bioconductor.org/packages/release/bioc/manuals/CopywriteR/man/CopywriteR.pdf
