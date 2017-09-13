@@ -29,11 +29,13 @@ cp access-* ../../fake_trios/cnvkit
 Now, run all our samples, for the different windows:
 
 ```bash
-cnvkit.py batch ../bams/*.bam -n -t ../capture_targets_GRCh38_chrAdded.bed -f ../genome.fa --access access-100kb.hg38.bed --output-reference my_flat_reference.cnn -d 3quartets_100kb/ -p 4
+for w in 1 5 10 50 100; do  
+   cnvkit.py batch ../bams/*.bam -n -t ../capture_targets_GRCh38_chrAdded.bed -f ../genome.fa --access access-${w}kb.hg38.bed --output-reference my_flat_reference.cnn -d 3quartets_${w}kb/ -p 6;
+done
 
 ```
 
-4 processes are taking about 3.5 Gb of RAM
+4 processes are taking about 3.5 Gb of RAM, so I increased it to 6.
 
 
 
