@@ -14,3 +14,10 @@ Nevermind, looking at the discussion section I should be using EXCAVATOR2tool in
 I still needed to get a .bed file for our kit (SeqCap EZ Exome + UTR lib, so I got it from here: http://sequencing.roche.com/products/nimblegen-seqcap-target-enrichment/seqcap-ez-system/seqcap-ez-exome-v3.html
 
 the issue there is the file is on hg19, and again, I don't want to realign everything. So, let's convert it to hg38.
+
+```bash
+module load crossmap
+crossmap bed ../crossmap_chains/hg19ToGRCh37.over.chain.gz SeqCapEZ_Exome_v3.0_Design_Annotation_files/SeqCap_EZ_Exome_v3_hg19_capture_targets.bed capture_targets_GRCh37.bed
+crossmap bed ../crossmap_chains/GRCh37_to_GRCh38.chain.gz capture_targets_GRCh37.bed capture_targets_GRCh38.bed
+```
+
