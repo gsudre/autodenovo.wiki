@@ -37,6 +37,7 @@ done
 
 4 processes are taking about 3.5 Gb of RAM, so I increased it to 6.
 
+Note that if this approach works, then swarming it is trivial.
 
 
 ## TODO:
