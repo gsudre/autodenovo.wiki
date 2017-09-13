@@ -21,3 +21,9 @@ crossmap bed ../crossmap_chains/hg19ToGRCh37.over.chain.gz SeqCapEZ_Exome_v3.0_D
 crossmap bed ../crossmap_chains/GRCh37_to_GRCh38.chain.gz capture_targets_GRCh37.bed capture_targets_GRCh38.bed
 ```
 
+And had to download the GRCh38 fasta file from 1000genomes:
+
+```
+wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa
+```
+
