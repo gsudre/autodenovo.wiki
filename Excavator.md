@@ -35,6 +35,8 @@ and then I just run:
 
 I honestly don't know what window to use here, so I'd have to take a look at the paper (apparently, the options are 10000, 20000 or 500000?)... doesn't make sense. But let's keep going.
 
+The first command only takes one thread and very little memory, and it's quite slow. 
+
 
 ## TODO
 * Figure out best window to use
