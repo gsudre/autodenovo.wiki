@@ -5,6 +5,7 @@ Here are my experiences with EXCAVATORtool. First, it's not in BW, so I had to i
 ```bash
 module load R
 module load samtools
+module load bedtools
 ```
 
 Now, unfortunately this one needs hg19... in fact I don't even know where I'd add hg38 to it. I'll contact the author about how to generate the uniqueome file for hg38, as this would be the only tool that would run with hg19, and I don't want to realign all BAMS for that.
@@ -30,7 +31,7 @@ Note that we can see many reference genomes in /fdb/igenomes/Homo_sapiens/. So, 
 and then I just run:
 
 ```
- perl TargetPerla.pl mySourceTarget.txt capture_targets_GRCh38.bed MyTarget_w50000 50000 hg38
+perl TargetPerla.pl mySourceTarget.txt capture_targets_GRCh38.bed MyTarget_w50000 50000 hg38
 ```
 
 I honestly don't know what window to use here, so I'd have to take a look at the paper (apparently, the options are 10000, 20000 or 500000?)... doesn't make sense. But let's keep going.
