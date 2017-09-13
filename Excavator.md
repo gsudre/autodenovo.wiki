@@ -38,13 +38,14 @@ perl EXCAVATORDataPrepare.pl ExperimentalFilePrepare.w10000.txt --processors 14 
 
 ```
 
-I honestly don't know what window to use here, so I'd have to take a look at the paper (apparently, the options are 10000, 20000 or 500000?)... doesn't make sense. But let's keep going. I'm also not sure how well it works the way I have formatted it, with all samples working as controls. But that was the only way I could think to test everyone. For now I only have one sample, but the idea is to list every sample as CX and TX.
+I honestly don't know what window to use here, so I'd have to take a look at the paper (apparently, the options are 10000, 20000 or 500000?)... doesn't make sense. Also, the parameter file used in the last command can be highly customized. But let's keep going. I'm also not sure how well it works the way I have formatted it, with all samples working as controls. But that was the only way I could think to test everyone. For now I only have one sample, but the idea is to list every sample as CX and TX.
 
 The first command only takes one thread and very little memory, and it's quite slow. 
 
 
 ## TODO
 * Figure out best window to use
+* Figure out what parameters to use
 * Run several samples in a family to do denovo analysis
 
 
