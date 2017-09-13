@@ -41,7 +41,20 @@ Alright, let's see what we get running our fake quartets. I'll run similar binsi
 ```bash
 module load cnvnator
 cd /data/NCR_SBRB/fake_trios/cnvnator
-while read s; do echo $s; cnvnator -unique -root ${s}.root -tree ../bams/${s}-sort.bam; done < ../sample_ids.txt
+while read s; do 
+   echo $s; 
+   cnvnator -unique -root ${s}.root -tree ../bams/${s}-sort.bam;
+done < ../sample_ids.txt
+
+# windows mentioned in the paper, but need to check what works best for us. Per sample?
+for window in 100 500 30; do 
+   while read s; do
+      cnvnator -root ${s}.root -his $window -d ../;
+      cnvnator -root ${s}.root -stat $window;
+      cnvnator -root ${s}.root -partition $window > ${s}_calls_w${window}.txt;
+   done < ../sample_ids.txt;
+done
+
 ```
 
 ## TODO
