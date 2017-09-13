@@ -20,3 +20,5 @@ So, I'll focus on making sure I can do that, using the SNP/indel arm, and also t
 *09/13/2017*
 
 I was also thinking that even though variant calling might work better using multiple samples (within family or even across all samples), I should try to optimize this pipeline to either do calls per sample, or at the most within families. That's just so it's not dependent on the total number of families (trios/quartets) that exist in the data. It could be a future improvement to call it using all samples, but maybe not a priority?
+
+One of the main questions I have at the moment is when to use filtering. Specifically, I've found SURVIVOR, which can do some sort of majority voting on the variants called by the different methods. I also found cnvScan, which seems to do a good job filtering CNV calls for each package. Finally, I can use the de novo aspect of the studies to filter based on family relationships. In other words, I need to test what's the best order here. Maybe do cnvScan first, then SURVIVOR, then denovo?  
