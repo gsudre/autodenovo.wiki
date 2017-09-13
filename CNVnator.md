@@ -34,6 +34,16 @@ The 100 number was just so we could keep going, but I need to figure it out late
 
 Something else to keep in mind is that we should be able to do this in single trios/quartets, so we don't necessarily need to use the power of all samples to do anything other than when computing the differences between affected and non-affected sibling. True, it might help figuring out CNVs if we use all samples at the same time when calling variants, but we technically shouldn't need it.
 
+### Fake families
+
+Alright, let's see what we get running our fake quartets. I'll run similar binsizes as I'm doing in CNVkit, for comparison. Need to check if they translate to similar parameters, but hopefully yes.
+
+```bash
+module load cnvnator
+cd /data/NCR_SBRB/fake_trios/cnvnator
+while read s; do echo $s; cnvnator -unique -root ${s}.root -tree ../bams/${s}-sort.bam; done < ../sample_ids.txt
+```
+
 ## TODO
 * figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
 * should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
