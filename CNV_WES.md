@@ -9,7 +9,7 @@ In sum, the software I want to test are:
 * [[CNVKit|cnvkit]]: https://cnvkit.readthedocs.io/en/stable/
 * [[CNVnator|CNVnator]]: https://github.com/abyzovlab/CNVnator
 * CODEX: https://github.com/yuchaojiang/CODEX
-* CopywriteR (formerly ENCODER): https://github.com/PeeperLab/CopywriteR
+* [[CopywriteR|copywriteR]] (formerly ENCODER): https://github.com/PeeperLab/CopywriteR
 
 There's also CONIFER, but most review papers don't have it in great light, and the code is a bit old. In fact, it's breaking because pyTables changes its naming convention from camel to _, and it totally breaks CONIFER. I fixed that, but other things are still breaking. So, for now I'll skip CONIFER.
 
