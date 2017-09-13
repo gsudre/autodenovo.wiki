@@ -14,6 +14,28 @@ Then, I used the .bed I changed using crossmap and added the chr prefix (see [[E
 cnvkit.py batch project2/final/CCGO_800818/CCGO_800818-ready.bam -n -t capture_targets_GRCh38_chrAdded.bed -f genome.fa --access access-5kb.hg38.bed --output-reference my_flat_reference.cnn -d example2/
 ```
 
+### Fake families
+As this worked well the first time, let's try using the 3 fake quartets we have. First, generate a few different access windows (using the code compiled from github):
+
+```bash
+./cnvkit.py access /fdb/igenomes/Homo_sapiens/UCSC/hg38/Sequence/WholeGenomeFasta/genome.fa -s 5000 -o access-5kb.hg38.bed
+./cnvkit.py access /fdb/igenomes/Homo_sapiens/UCSC/hg38/Sequence/WholeGenomeFasta/genome.fa -s 10000 -o access-10kb.hg38.bed
+./cnvkit.py access /fdb/igenomes/Homo_sapiens/UCSC/hg38/Sequence/WholeGenomeFasta/genome.fa -s 50000 -o access-50kb.hg38.bed
+./cnvkit.py access /fdb/igenomes/Homo_sapiens/UCSC/hg38/Sequence/WholeGenomeFasta/genome.fa -s 100000 -o access-100kb.hg38.bed
+./cnvkit.py access /fdb/igenomes/Homo_sapiens/UCSC/hg38/Sequence/WholeGenomeFasta/genome.fa -s 1000 -o access-1kb.hg38.bed
+cp access-* ../../fake_trios/cnvkit
+```
+
+Now, run all our samples, for the different windows:
+
+```bash
+cnvkit.py batch ../bams/*.bam -n -t ../capture_targets_GRCh38_chrAdded.bed -f ../genome.fa --access access-100kb.hg38.bed --output-reference my_flat_reference.cnn -d 3quartets_100kb/ -p 4
+
+```
+
+4 processes are taking about X Gb of RAM
+
+
 
 ## TODO:
 * Run more subjects to get values for a denovo analysis
