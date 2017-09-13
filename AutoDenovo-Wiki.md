@@ -16,3 +16,7 @@ I plan to describe these issues here, and go along with actual issue tickets in 
 Today I got to thinking about where I should spend most of my time. The main goal of this project is to apply it to the quartet WES data I'm waiting to arrive from the sequencing center. Although I assume we'll have genotyping data with it (similar to the test data I'm using now), and that I'll have to re-align everything, starting from lane BAMs, according to GATK best practices, I don't know any of that for sure. The only things I know is that I'll need to be able to run a denovo analysis on the WES data I get.
 
 So, I'll focus on making sure I can do that, using the SNP/indel arm, and also the CNV/WES arm. Ben also asked me to explore some of the PSST scripts that look into multiple variants related to an outcome. So, I'll focus on those topics, and wait to do more on the re-alignment and genotyping front later.    
+
+*09/13/2017*
+
+I was also thinking that even though variant calling might work better using multiple samples (within family or even across all samples), I should try to optimize this pipeline to either do calls per sample, or at the most within families. That's just so it's not dependent on the total number of families (trios/quartets) that exist in the data. It could be a future improvement to call it using all samples, but maybe not a priority?
