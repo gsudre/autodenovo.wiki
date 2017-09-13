@@ -21,9 +21,23 @@ crossmap bed ../crossmap_chains/hg19ToGRCh37.over.chain.gz SeqCapEZ_Exome_v3.0_D
 crossmap bed ../crossmap_chains/GRCh37_to_GRCh38.chain.gz capture_targets_GRCh37.bed capture_targets_GRCh38.bed
 ```
 
-And had to download the GRCh38 fasta file from 1000genomes:
+Note that we can see many reference genomes in /fdb/igenomes/Homo_sapiens/. So, my input file reads:
 
 ```
-wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa
+./data/GCA_000001405.15_GRCh38.bw /fdb/igenomes/Homo_sapiens/NCBI/GRCh38Decoy/Sequence/WholeGenomeFasta/genome.fa
 ```
+
+and then I just run:
+
+```
+ perl TargetPerla.pl mySourceTarget.txt capture_targets_GRCh38.bed MyTarget_w50000 50000 hg38
+```
+
+I honestly don't know what window to use here, so I'd have to take a look at the paper (apparently, the options are 10000, 20000 or 500000?)... doesn't make sense. But let's keep going.
+
+
+## TODO
+* Figure out best window to use
+* Run several samples in a family to do denovo analysis
+
 
