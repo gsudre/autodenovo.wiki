@@ -33,7 +33,7 @@ cnvkit.py batch ../bams/*.bam -n -t ../capture_targets_GRCh38_chrAdded.bed -f ..
 
 ```
 
-4 processes are taking about X Gb of RAM
+4 processes are taking about 3.5 Gb of RAM
 
 
 
