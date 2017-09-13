@@ -35,13 +35,12 @@ and then I just run:
 ```
 perl TargetPerla.pl mySourceTarget.txt ../../fake_trios/capture_targets_GRCh38_chrAdded.bed MyTarget_w10000 10000 hg38
 perl EXCAVATORDataPrepare.pl ExperimentalFilePrepare.w10000.txt --processors 14 --target MyTarget_w10000 --assembly hg38
-
+ perl EXCAVATORDataAnalysis.pl ExperimentalFileAnalysis.w10000.txt --processors 6 --target MyTarget_w10000 --assembly hg38 --output ./OutEXCAVATOR2/Results_MyProject_w10K --mode pooling
 ```
 
 I honestly don't know what window to use here, so I'd have to take a look at the paper (apparently, the options are 10000, 20000 or 500000?)... doesn't make sense. Also, the parameter file used in the last command can be highly customized. But let's keep going. I'm also not sure how well it works the way I have formatted it, with all samples working as controls. But that was the only way I could think to test everyone. For now I only have one sample, but the idea is to list every sample as CX and TX.
 
-The first command only takes one thread and very little memory, and it's quite slow. 
-
+The code for the last command broke. It could be because it only has one sample, because its listed as both control and target, or just the the software is buggy. But I'll only be able to figure it out later.
 
 ## TODO
 * Figure out best window to use
