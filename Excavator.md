@@ -22,6 +22,8 @@ crossmap bed ../crossmap_chains/hg19ToGRCh37.over.chain.gz SeqCapEZ_Exome_v3.0_D
 crossmap bed ../crossmap_chains/GRCh37_to_GRCh38.chain.gz capture_targets_GRCh37.bed capture_targets_GRCh38.bed
 ```
 
+And then I had to add chr to all lines in .bed (used vi...).
+
 Note that we can see many reference genomes in /fdb/igenomes/Homo_sapiens/. So, my input file reads:
 
 ```
@@ -31,7 +33,9 @@ Note that we can see many reference genomes in /fdb/igenomes/Homo_sapiens/. So, 
 and then I just run:
 
 ```
-perl TargetPerla.pl mySourceTarget.txt capture_targets_GRCh38.bed MyTarget_w50000 50000 hg38
+perl TargetPerla.pl mySourceTarget.txt ../../fake_trios/capture_targets_GRCh38_chrAdded.bed MyTarget_w10000 10000 hg38
+perl EXCAVATORDataPrepare.pl ExperimentalFilePrepare.w10000.txt --processors 14 --target MyTarget_w10000 --assembly hg38
+
 ```
 
 I honestly don't know what window to use here, so I'd have to take a look at the paper (apparently, the options are 10000, 20000 or 500000?)... doesn't make sense. But let's keep going.
