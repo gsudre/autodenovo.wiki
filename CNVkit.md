@@ -45,7 +45,9 @@ done
 
 Note that if this approach works, then swarming it is trivial.
 
-One of the columns in the call file is probes, so we could potentially use a similar algorithm to what PennCNV uses to investigate how many of those probes are in the parents, and calculate a p-value from that (http://penncnv.openbioinformatics.org/en/latest/user-guide/denovo/).
+One of the columns in the call file is probes, so we could potentially use a similar algorithm to what PennCNV uses to investigate how many of those probes are in the parents, and calculate a p-value from that (http://penncnv.openbioinformatics.org/en/latest/user-guide/denovo/). 
+
+But maybe I need to do some filtering first, according to this: http://cnvkit.readthedocs.io/en/stable/germline.html
 
 ## TODO:
 * Run more subjects to get values for a denovo analysis
