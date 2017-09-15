@@ -62,7 +62,7 @@ Just because it was taking a while to run, I created this bash script that I lat
 
 ```bash
 s=$1
-$window=$2
+window=$2
 root_dir=/data/NCR_SBRB/fake_trios
 
 cd /lscratch/$SLURM_JOBID
