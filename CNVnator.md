@@ -58,6 +58,40 @@ done
 
 If this approach works, swarming it is trivial. I do need to test if it's worth it merging the members of a family in the root file (before any histogram action), which would complicate it a bit, but still not bad.
 
+Just because it was taking a while to run, I created this bash script that I later swarmed:
+
+```bash
+s=$1
+$window=$2
+root_dir=/data/NCR_SBRB/fake_trios
+
+cd /lscratch/$SLURM_JOBID
+for i in {1..22} X Y; do
+   ln -s /fdb/ensembl/pub/release-77/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.${i}.fa chr${i}.fa;
+done
+my_chr='' ; for c in {1..22} X Y; do my_chr=${my_chr}' chr'$c; done
+cnvnator -unique -root ${s}.root -chrom $my_chr -tree ${root_dir}/bams/${s}-sort.bam;
+cnvnator -root ${s}.root -chrom $my_chr -his $window;
+cnvnator -root ${s}.root -chrom $my_chr -stat $window;
+cnvnator -root ${s}.root -chrom $my_chr -partition $window;
+cnvnator -root ${s}.root -chrom $my_chr -call $window > ${s}_calls_w${window}.txt;
+cnvnator2VCF.pl ${s}_calls_w${window}.txt > ${s}_calls_w${window}.vcf;
+
+mv *_calls_* ${root_dir}/cnvnator/
+```
+
+The swarm was simple:
+
+```bash
+while read s; do 
+   for w in 30 100 500; do 
+      echo "bash /data/NCR_SBRB/fake_trios/cnvnator/run_sample.sh $s $w" >> swarm.run;
+   done;
+done < ../sample_ids.txt
+
+swarm -f swarm.run -t 2 -g 16 --job-name cnvnator --logdir trash -m cnvnator --gres=lscratch:100
+```
+
 ## TODO
 * figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
 * should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
