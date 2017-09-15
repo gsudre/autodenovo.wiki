@@ -111,6 +111,8 @@ a more stringent cutoff to detect de novo duplications.
 
 They also did some previous filtering to only include CNVs that were longer than 1Kb. Need to check if we should do that or not.
 
+It would also be nice if we could estimate the number of probes (or something analogous to that), so we can compute a stats similar to what PennCNV does, and keep it constant across methods. Maybe that's something we can derive before the call command? Of course, it only makes sense for calls in the kid that are not in the parents, but still worth checking! 
+
 ## TODO
 * figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
 * should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
