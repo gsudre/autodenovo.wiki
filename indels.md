@@ -15,6 +15,6 @@ Another option is to use:
 
 It might actually even be possible to use some of these with the CNVs we got from WES?
 
-This is another interesting tool, when we start thinking about which filters to use:
-
-https://bitbucket.org/vda-lab/triovis/wiki/Home
+Other interesting tools, when we start thinking about which filters to use and visualization:
+* https://bitbucket.org/vda-lab/triovis/wiki/Home
+* https://github.com/babelomics/bierapp/wiki/tutorial
