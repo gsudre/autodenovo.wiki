@@ -51,6 +51,7 @@ for window in 100 500 30; do
       cnvnator -root ${s}.root -chrom $my_chr -stat $window;
       cnvnator -root ${s}.root -chrom $my_chr -partition $window;
       cnvnator -root ${s}.root -chrom $my_chr -call $window > ${s}_calls_w${window}.txt;
+      cnvnator2VCF.pl ${s}_calls_w${window}.txt > ${s}_calls_w${window}.vcf;
    done < ../sample_ids.txt;
 done
 ```
