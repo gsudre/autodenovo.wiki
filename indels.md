@@ -21,3 +21,8 @@ Other interesting tools, when we start thinking about which filters to use and v
 * https://github.com/babelomics/bierapp/wiki/tutorial
 
 While I'm waiting for my VCFs from bcbio-nextgen, I can use either Linus' VCFs or even the ones we got from NISC... at least I can try out some of these tools, while I wait on developments on the other 2 arms. 
+
+Another interesting point is that triodenovo takes in VCF, but Polymutt takes in GLF or VCF. So, it would be interesting to compare the 3 approaches:
+1 triodenovo using VCF from pipeline
+2 polymutt using VCF from pipeline
+3 polymutt using GLF
