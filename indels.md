@@ -29,3 +29,5 @@ Another interesting point is that triodenovo takes in VCF, but Polymutt takes in
 3. polymutt using GLF
 
 It'd also be interesting if the calls are different if we include all families in the pedigree, compared to pedigrees with single families.
+
+A quick note on *bcbio-nextgen*, apparently it's dying during variant calling with multiple callers and people, when I set up a lscratch directory. I removed that form YAML, so let's see how it goes. 
