@@ -33,6 +33,12 @@ for w in 1 5 10 50 100; do
    cnvkit.py batch ../bams/*.bam -n -t ../capture_targets_GRCh38_chrAdded.bed -f ../genome.fa --access access-${w}kb.hg38.bed --output-reference my_flat_reference.cnn -d 3quartets_${w}kb/ -p 6;
 done
 
+for w in 1 5 10 50 100; do
+   while read s; do
+      cnvkit.py call 3quartets_${w}kb/${s}-sort.cns -y -m threshold -t=-1.1,-0.4,0.3,0.7 -o 3quartets_${w}kb/${s}-sort.call.cns;
+      cnvkit.py export vcf 3quartets_${w}kb/${s}-sort.call.cns -i "${s}" -o 3quartets_${w}kb/${s}-sort.call.cnv.vcf;
+   done < ../sample_ids.txt;
+done
 ```
 
 4 processes are taking about 3.5 Gb of RAM, so I increased it to 6.
