@@ -109,6 +109,8 @@ adding the double (0.1) of the value. In the same way we made
 a more stringent cutoff to detect de novo duplications.
 ```
 
+They also did some previous filtering to only include CNVs that were longer than 1Kb. Need to check if we should do that or not.
+
 ## TODO
 * figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
 * should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
