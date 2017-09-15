@@ -92,6 +92,23 @@ done < ../sample_ids.txt
 swarm -f swarm.run -t 2 -g 16 --job-name cnvnator --logdir trash -m cnvnator --gres=lscratch:100
 ```
 
+And we can potentially just use the same strategy they used in their paper to check for denovo mutations:
+
+```
+To find de novo CNVs, we did the following: For each trio, we
+genotyped across all members the q0-filtered CNV calls made for
+the child. We selected putative de novo candidates that satisfied
+the following criteria: (1) The normalized RD signal in the child is
+less than 1.4 (more than 2.6 for duplications); and (2) the normalized
+average RD signal in each parent is more than 1.6 (less
+than 2.4 for duplications). Although 1.5 is the cutoff to discriminate
+between heterozygous deletions and the normal diploid state,
+we note that genotyping estimation can be biased by ;0.05 (see
+Fig. 2), and thus we made the cutoff more stringent by subtracting/
+adding the double (0.1) of the value. In the same way we made
+a more stringent cutoff to detect de novo duplications.
+```
+
 ## TODO
 * figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
 * should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
