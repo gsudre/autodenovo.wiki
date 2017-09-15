@@ -16,10 +16,7 @@ Also, we can/should merge the output for different participants, before calling 
 Then we need some more prep:
 
 ```bash
-for i in {1..22}; do
-   ln -s /fdb/ensembl/pub/release-77/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.${i}.fa chr${i}.fa;
-done
-for i in X Y; do
+for i in {1..22} X Y; do
    ln -s /fdb/ensembl/pub/release-77/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.${i}.fa chr${i}.fa;
 done
 
@@ -40,18 +37,20 @@ Alright, let's see what we get running our fake quartets. I'll run similar binsi
 
 ```bash
 module load cnvnator
+my_chr='' ; for c in {1..22} X Y; do my_chr=${my_chr}' chr'$c; done
 cd /data/NCR_SBRB/fake_trios/cnvnator
 while read s; do 
    echo $s; 
-   cnvnator -unique -root ${s}.root -tree ../bams/${s}-sort.bam;
+   cnvnator -unique -root ${s}.root -chrom $my_chr -tree ../bams/${s}-sort.bam;
 done < ../sample_ids.txt
 
 # windows mentioned in the paper, but need to check what works best for us. Per sample?
 for window in 100 500 30; do 
    while read s; do
-      cnvnator -root ${s}.root -his $window -d ../;
-      cnvnator -root ${s}.root -stat $window;
-      cnvnator -root ${s}.root -partition $window > ${s}_calls_w${window}.txt;
+      cnvnator -root ${s}.root -chrom $my_chr -his $window -d ../;
+      cnvnator -root ${s}.root -chrom $my_chr -stat $window;
+      cnvnator -root ${s}.root -chrom $my_chr -partition $window;
+      cnvnator -root ${s}.root -chrom $my_chr -call $window > ${s}_calls_w${window}.txt;
    done < ../sample_ids.txt;
 done
 
