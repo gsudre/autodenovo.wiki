@@ -49,5 +49,7 @@ One of the columns in the call file is probes, so we could potentially use a sim
 
 But maybe I need to do some filtering first, according to this: http://cnvkit.readthedocs.io/en/stable/germline.html
 
+It'd be nice if we could similar methods to detect CNVs across WES callers, but we might not be able to extract the same variables because of the algorithms they're running. In any case, let's at least try to determine de novo variants regardless of the algorithm we use. And then we can compare them?
+
 ## TODO:
 * Run more subjects to get values for a denovo analysis
