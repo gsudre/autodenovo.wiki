@@ -11,3 +11,7 @@ Bullet 2  is not necessarily an issue, as the data I'l, be finally using won't b
 But in the spirit that I'm just trying to get this to work, I don't care about the participant identity. I did find files in the Illumina website to give me population frequency for B allele (PFB), so I don't have to calculate it in my own data. <https://support.illumina.com/array/downloads.html> and <ftp://webdata:webdata@ussd-ftp.illumina.com/Downloads/ProductFiles/HumanExome/ProductSupportFiles/HumanExome-12v1-2_A_MAF.txt>
 
 So, I should be about ready to call CNVs for a set of participants, and then do the de novo calculations.
+
+*09/15/2017*
+
+I just found  this other option: http://www.bioconductor.org/packages/release/bioc/html/MinimumDistance.html which according to their paper is a bit better than PennCNV in some cases. Worth trying? 
