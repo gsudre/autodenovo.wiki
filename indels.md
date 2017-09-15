@@ -7,3 +7,5 @@ But the main problem here is our data, which has several lanes for each sample. 
 *09/15/2017*
 
 I just saved to my Evernote a bunch of Q/A on how to use the GATK framework to call denovo mutations. I guess I can use it on top of TrioDenovo (or polymutt), and see what we get. Also, worth using SURVIVOR to condense the calls first, and then run these tools?
+
+Another option is to use http://denovogear.weebly.com/index.html
