@@ -12,9 +12,12 @@ Another option is to use:
 * http://denovogear.weebly.com/index.html
 * http://wpicr.wpic.pitt.edu/WPICCompGen/TADA/TADA_guide.html
 * https://redmine.igm.cumc.columbia.edu/projects/bioinfo_tools/wiki/DNMFilter
+* Triodenovo? Polymutt?
 
 It might actually even be possible to use some of these with the CNVs we got from WES?
 
 Other interesting tools, when we start thinking about which filters to use and visualization:
 * https://bitbucket.org/vda-lab/triovis/wiki/Home
 * https://github.com/babelomics/bierapp/wiki/tutorial
+
+While I'm waiting for my VCFs from bcbio-nextgen, I can use either Linus' VCFs or even the ones we got from NISC... at least I can try out some of these tools, while I wait on developments on the other 2 arms. 
