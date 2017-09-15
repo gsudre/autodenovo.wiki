@@ -14,3 +14,7 @@ Another option is to use:
 * https://redmine.igm.cumc.columbia.edu/projects/bioinfo_tools/wiki/DNMFilter
 
 It might actually even be possible to use some of these with the CNVs we got from WES?
+
+This is another interesting tool, when we start thinking about which filters to use:
+
+https://bitbucket.org/vda-lab/triovis/wiki/Home
