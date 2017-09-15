@@ -27,3 +27,5 @@ Another interesting point is that triodenovo takes in VCF, but Polymutt takes in
 1. triodenovo using VCF from pipeline
 2. polymutt using VCF from pipeline
 3. polymutt using GLF
+
+It'd also be interesting if the calls are different if we include all families in the pedigree, compared to pedigrees with single families.
