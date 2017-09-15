@@ -53,8 +53,9 @@ for window in 100 500 30; do
       cnvnator -root ${s}.root -chrom $my_chr -call $window > ${s}_calls_w${window}.txt;
    done < ../sample_ids.txt;
 done
-
 ```
+
+If this approach works, swarming it is trivial. I do need to test if it's worth it merging the members of a family in the root file (before any histogram action), which would complicate it a bit, but still not bad.
 
 ## TODO
 * figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
