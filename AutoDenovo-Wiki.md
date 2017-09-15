@@ -25,4 +25,4 @@ One of the main questions I have at the moment is when to use filtering. Specifi
 
 *09/15/2017*
 
-I just ran into this: http://centre.bioinformatics.zj.cn/mirTrios/, which is a pipeline to call denovo mutations in NGS. Very similar to what I'm doing, at least in one of the arms. Let me see how it runs.
+I just ran into this: http://centre.bioinformatics.zj.cn/mirTrios/, which is a pipeline to call denovo mutations in NGS. Very similar to what I'm doing, at least in one of the arms. Let me see how it runs. It runs through their website though... don't like that. Prefer open-source tools...
