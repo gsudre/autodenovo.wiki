@@ -51,5 +51,11 @@ But maybe I need to do some filtering first, according to this: http://cnvkit.re
 
 It'd be nice if we could similar methods to detect CNVs across WES callers, but we might not be able to extract the same variables because of the algorithms they're running. In any case, let's at least try to determine de novo variants regardless of the algorithm we use. And then we can compare them?
 
+*09/18/2017*
+
+It looks like I'll be able to use the same method from CNVnator for cnvkit calls. The threshold values might not be exactly the same, so I'll need to do some type of histogram in the RD values (coverage depth?) from CNVkit. But the same approach seems plausible. 
+
+We cannot use the same thing they do for PennCNV because the binomial approach requires the single nucleotide calls.
+ 
 ## TODO:
 * Run more subjects to get values for a denovo analysis
