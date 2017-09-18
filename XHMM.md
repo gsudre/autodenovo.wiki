@@ -97,3 +97,12 @@ xhmm --discover -p params.txt -r ./DATA.PCA_normalized.filtered.sample_zscores.R
 
 OK, so it looks like it's working. It's time to run it with our data, and see what we get.
 
+*09/18/2017*
+
+They call denovo variants in an interesting way: 
+
+```
+To answer this in the affirmative, we require that SQ R Q in the child and that NQ R Q in each of the parents so that we are confident that the read depths support at least some deletion event existing in the child’s exome and not a hint of a deletion in either parent.
+```
+
+And then something similar for no diploid in kid but diploid in parents. We still have an issue with needing many samples, but we should have enough there.
