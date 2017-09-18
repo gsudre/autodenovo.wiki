@@ -35,3 +35,7 @@ vcf-merge $(ls -1 *.vcf.gz | perl -pe 's/\n/ /g') > merge.vcf
 ```
 
 A quick note on *bcbio-nextgen*, apparently it's dying during variant calling with multiple callers and people, when I set up a lscratch directory. I removed that form YAML, so let's see how it goes. 
+
+*09/18/2017*
+
+Nope... it broke because of a malformed VCF. I don't think I'll spend much time on that, because it's not the data I'll be using. I do need to figure out how to get convert the lane BAMs from NISC, but I can either work on that, or just use the scripts Tri will provide later. Let's put that in the backburner for now. 
