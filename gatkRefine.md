@@ -6,9 +6,16 @@ Note that I'll need to make small modifications to these commands (e.g. referenc
 
 ```
 gatk_memory="50g"
+
 ref_fa="/fdb/igenomes/Homo_sapiens/NCBI/build37.2/Sequence/WholeGenomeFasta/genome.fa"
 GATK -m ${gatk_memory} GenotypeGVCFs -R ${ref_fa} -V ../../Linus/gVCFs/CCGO_800734_raw_variants.g.vcf -V ../../Linus/gVCFs/CCGO_800983_raw_variants.g.vcf -V ../../Linus/gVCFs/CCGO_800984_raw_variants.g.vcf -V ../../Linus/gVCFs/CCGO_800986_raw_variants.g.vcf -o joint.vcf
+
+GATK -m ${gatk_memory} VariantAnnotator -R /fdb/GATK_resource_bundle/b37/human_g1k_v37.fasta -V joint.vcf -o joint_annotated.vcf
+
+GATK -m ${gatk_memory} VariantRecalibrator -R ${ref_fa} -input joint_annotated.vcf -resource:hapmap,VCF,known=false,training=true,truth=true,prior=12.0 /fdb/GATK_resource_bundle/hg19/hapmap_3.3.hg19.vcf.gz -resource:1000G,known=false,training=true,truth=false,prior=10.0 /fdb/GATK_resource_bundle/hg19/1000G_phase1.snps.high_confidence.hg19.vcf.gz -resource:dbsnp,known=true,training=false,truth=false,prior=2.0 /fdb/GATK_resource_bundle/hg19/dbsnp_138.hg19.vcf.gz -an DP -an QD -an MQ -an MQRankSum -an ReadPosRankSum -an FS -an SOR -mode SNP -tranche 100.0 -tranche 99.9 -tranche 99.0 -tranche 90.0 -recalFile recalibrate_SNP.recal -tranchesFile recalibrate_SNP.tranches -rscriptFile recalibrate_SNP_plots.R -nt 24
 ```
+
+I had to fudge some of the resources so that Sijung's script would work. I didn't have read access to the actual resources he used in his original script.
 
 Now we actually start the refinement steps:
 
