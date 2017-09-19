@@ -26,14 +26,9 @@ Now we actually start the refinement steps:
 ```bash
 GATK -m ${gatk_memory} CalculateGenotypePosteriors -R /fdb/GATK_resource_bundle/b37/human_g1k_v37_decoy.fasta --supporting /fdb/GATK_resource_bundle/b37/1000G_phase3_v4_20130502.sites.vcf.gz -ped ../9020_quartet.ped -V recalibrated_variants.vcf -o recalibrated_variants.postCGP.vcf
 
+GATK -m ${gatk_memory} VariantFiltration -R /fdb/GATK_resource_bundle/b37/human_g1k_v37_decoy.fasta -V recalibrated_variants.postCGP.vcf -G_filter "GQ < 20.0" -G_filterName lowGQ -o recalibrated_variants.postCGP.Gfiltered.vcf
 
-
-
-
-
-GATK -m ${gatk_memory} VariantFiltration -R /fdb/GATK_resource_bundle/b37/human_g1k_v37_decoy.fasta -V recalibratedVariants.postCGP.vcf -G_filter "GQ < 20.0" -G_filterName lowGQ -o recalibratedVariants.postCGP.Gfiltered.vcf
-
-GATK -m ${gatk_memory} VariantAnnotator -R /fdb/GATK_resource_bundle/b37/human_g1k_v37_decoy.fasta -V recalibratedVariants.postCGP.Gfiltered.vcf -A PossibleDeNovo -ped ../9020_quartet.ped -o recalibratedVariants.postCGP.Gfiltered.deNovos.vcf
+GATK -m ${gatk_memory} VariantAnnotator -R /fdb/GATK_resource_bundle/b37/human_g1k_v37_decoy.fasta -V recalibrated_variants.postCGP.Gfiltered.vcf -A PossibleDeNovo -ped ../9020_quartet.ped -o recalibrated_variants.postCGP.Gfiltered.deNovos.vcf
 ```
 
 It's possible that some of the steps above might need only the trios, and not the quartets, so I'll need to test that.
