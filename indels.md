@@ -39,3 +39,21 @@ A quick note on *bcbio-nextgen*, apparently it's dying during variant calling wi
 *09/18/2017*
 
 Nope... it broke because of a malformed VCF. I don't think I'll spend much time on that, because it's not the data I'll be using. I do need to figure out how to get convert the lane BAMs from NISC, but I can either work on that, or just use the scripts Tri will provide later. Let's put that in the backburner for now. 
+
+*09/19/2017*
+
+Wow, this merging process is taking forever (more than a day already and not done, for 4 samples). I even found a faster way to do it (supposedly), but it's still taking a while:
+
+```
+ bcftools merge -O z --threads 8 -o 9020_merge.vcf.gz CCGO_800734.mpg.snv.vcf.gz CCGO_800983.mpg.snv.vcf.gz CCGO_800984.mpg.snv.vcf.gz CCGO_800986.mpg.snv.vcf.gz
+```
+
+So, let's explore some of the other methods. From what I've seen, I could go with:
+* TrioDenovo/Polymutt (see above)
+* GATK refinement pipeline
+* DeNovoGear
+
+I could give DMNFilter another try, but I wasn't quite happy about the fact of building the training database... maybe I'm missing something. TADA seemd a bit too complicated, and maybe a bit outside of what I want to do. I think that running these 3 optons should give us a good overview of the data. 
+
+I can also play with those filtering/visualization options later. Let's give DenovoGear a chance for now.
+
