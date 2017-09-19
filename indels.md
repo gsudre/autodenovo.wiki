@@ -55,5 +55,5 @@ So, let's explore some of the other methods. From what I've seen, I could go wit
 
 I could give DMNFilter another try, but I wasn't quite happy about the fact of building the training database... maybe I'm missing something. TADA seemd a bit too complicated, and maybe a bit outside of what I want to do. I think that running these 3 optons should give us a good overview of the data. 
 
-I can also play with those filtering/visualization options later. Let's give DenovoGear a chance for now.
+I can also play with those filtering/visualization options later. Let's give [[DenovoGear|denovoGear]] a chance for now.
 
