@@ -57,3 +57,5 @@ I could give DMNFilter another try, but I wasn't quite happy about the fact of b
 
 I can also play with those filtering/visualization options later. Let's give [[DenovoGear|denovoGear]] a chance for now.
 
+*09/20/2017*
+Merging from lscratch was a lot faster. It took only a couple hours, while merging from /data took over 10h! So, we know what to do here (if not doing joint calling).
