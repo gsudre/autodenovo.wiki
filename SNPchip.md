@@ -15,3 +15,29 @@ So, I should be about ready to call CNVs for a set of participants, and then do 
 *09/15/2017*
 
 I just found  this other option: http://www.bioconductor.org/packages/release/bioc/html/MinimumDistance.html which according to their paper is a bit better than PennCNV in some cases. Worth trying? 
+
+*09/21/2017*
+
+I got PennCNV working. I should still play with a couple things (see below) to change the algorithm sensitivity, but at least we can get results now:
+
+```
+ detect_cnv.pl -test -hmm example.hmm -pfb HumanExome-12v1-2_A_MAF.pbf -log sampleall.log fs_ccgo_box4/CCGO_800986 fs_ccgo_box4/CCGO_800984 fs_ccgo_box1/CCGO_800734 -out 9020_trio1.rawcnv
+ detect_cnv.pl -trio -hmm example.hmm -pfb HumanExome-12v1-2_A_MAF.pbf -cnv 9020_trio1.rawcnv  fs_ccgo_box4/CCGO_800986 fs_ccgo_box4/CCGO_800984 fs_ccgo_box1/CCGO_800734 -out 9020_trio1.triocnv
+```
+
+Then we can look at the .triocnv file and test each of the CNVs in the offspring but not in one of the parents. All the parameters to be used in the call are in that file. Unfortunately for this sample we didn't find anything. For example, take this CNV:
+
+```
+chr15:35834615-35834667       numsnp=3      length=53          state2,cn=1 fs_ccgo_box4/CCGO_800984 startsnp=exm1147192 endsnp=exm1147195 mother triostate=322
+chr15:35834615-35834667       numsnp=3      length=53          state2,cn=1 fs_ccgo_box1/CCGO_800734 startsnp=exm1147192 endsnp=exm1147195 offspring triostate=322
+```
+
+It's also in the mom. But say it wasn't. Then, to test it would look like something this:
+
+```
+infer_snp_allele.pl -pfb HumanExome-12v1-2_A_MAF.pbf -hmm example.hmm -denovocn 1 fs_ccgo_box4/CCGO_800986 fs_ccgo_box4/CCGO_800984 fs_ccgo_box1/CCGO_800734 -out tempfile --startsnp exm1147192 --endsnp exm1147195
+```
+
+## TODO
+* Play with hmm file to increase/decrease sensitivity of denovo findings
+* Play with GC adjustment 
