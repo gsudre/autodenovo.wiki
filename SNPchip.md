@@ -38,6 +38,39 @@ It's also in the mom. But say it wasn't. Then, to test it would look like someth
 infer_snp_allele.pl -pfb HumanExome-12v1-2_A_MAF.pbf -hmm example.hmm -denovocn 1 fs_ccgo_box4/CCGO_800986 fs_ccgo_box4/CCGO_800984 fs_ccgo_box1/CCGO_800734 -out tempfile --startsnp exm1147192 --endsnp exm1147195
 ```
 
+Then I started trying to create the GC content file for adjustment. It needs 500Kb around each SNP position, so in R:
+
+```R
+pos = read.table('HumanExome-12v1-2_A_MAF.pbf')
+start=pos[,3]-500000
+end=pos[,3]+500000
+start[start<0] = 0
+chrs = vector()
+for (i in pos[2]) {
+    chrs = c(chrs, sprintf('chr%s', i))
+}
+df=data.frame(chr=chrs,start=start,end=end, rsid=pos[,1])  # might need rsid later for merging
+keep_me = df$chr!='chrMT' & df$chr!='chrXY' & df$chr!='chrX' & df$chr!='chrY'
+df = df[keep_me,]
+# compromising based on chromosome lengths based on error outputs from bedtools
+df[df$chr=='chr19' & df$end > 59128983,]$end = 59128983
+df[df$chr=='chr16' & df$end > 90354753,]$end = 90354753
+df[df$chr=='chr5' & df$end > 180915260,]$end = 180915260
+df[df$chr=='chr22' & df$end > 51304566,]$end = 51304566
+df[df$chr=='chr18' & df$end > 78077248,]$end = 78077248
+df[df$chr=='chr8' & df$end > 146364022,]$end = 146364022
+df[df$chr=='chr12' & df$end > 133851895,]$end = 133851895
+df[df$chr=='chr13' & df$end > 115169878,]$end = 115169878
+write.table(df,file='for_gc.bed',row.names=F,col.names=F,sep='\t',quote=F)
+```
+
+Then we do:
+
+```
+module load bedtools
+bedtools nuc -fi /fdb/igenomes/Homo_sapiens/UCSC/hg19/Sequence/WholeGenomeFasta/genome.fa -bed for_gc.bed > gc_content.txt
+```
+
 ## TODO
 * Play with hmm file to increase/decrease sensitivity of denovo findings
 * Play with GC adjustment 
