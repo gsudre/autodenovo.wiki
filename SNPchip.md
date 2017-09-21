@@ -41,3 +41,4 @@ infer_snp_allele.pl -pfb HumanExome-12v1-2_A_MAF.pbf -hmm example.hmm -denovocn 
 ## TODO
 * Play with hmm file to increase/decrease sensitivity of denovo findings
 * Play with GC adjustment 
+* Make sure samples come from the same chip (or at least use intersecting configuration files when necessary)
