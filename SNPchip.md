@@ -104,6 +104,85 @@ And the other commands stay the same.
 
 _NOTE_ that this GC file is exclusive to this array. We'll need to generate it again for other arrays! It's also a good idea to test the two different files, in case there are issues with this adjustment function.
 
+I then created a quick script to check the box each of my subjects was in. Note that this might not be an issue in the future, only if different chips were used for genotyping. In any case, here are the results:
+
+```bash
+[sudregp@cn3125 penncnv]$ for f in `ls ../*trio*ped`; do echo $f;  bash ~/autodenovo/penncnv_check_chip.sh $f; done
+../9004_trio.ped
+CCGO_800754 in fs_ccgo_box1 = Content HumanExome-12v1-2_A.bpm
+CCGO_800753 in fs_ccgo_box1 = Content HumanExome-12v1-2_A.bpm
+CCGO_800736 in fs_ccgo_box1 = Content HumanExome-12v1-2_A.bpm
+../9005a_trio.ped
+CCGO_800824 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+CCGO_800825 in fs_ccgo_box3 = Content HumanExome-12v1-2_A.bpm
+CCGO_800878 in fs_ccgo_box5 = Content HumanExome-12v1-2_A.bpm
+../9005b_trio1.ped
+CCGO_800818 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+CCGO_800821 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+CCGO_800820 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+../9005b_trio2.ped
+CCGO_800821 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+CCGO_800820 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+CCGO_800819 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+../9010a_trio.ped
+CLIA_400099 in fs_clia_box2 = Content InfiniumExome-24v1-0_A1.bpm
+CLIA_400100 in fs_clia_box2 = Content InfiniumExome-24v1-0_A1.bpm
+CCGO_800802 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+../9010b_trio.ped
+CCGO_800790 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+CLIA_400042 in fs_clia_box1 = Content InfiniumExome-24v1-0_A1.bpm
+CLIA_400101 in fs_clia_box2 = Content InfiniumExome-24v1-0_A1.bpm
+../9010c_trio1.ped
+CCGO_800800 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+CCGO_800916 in fs_ccgo_box5 = Content HumanExome-12v1-2_A.bpm
+CCGO_800801 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+../9010c_trio2.ped
+CCGO_800916 in fs_ccgo_box5 = Content HumanExome-12v1-2_A.bpm
+CCGO_800801 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+CLIA_400084 in fs_clia_box3 = Content InfiniumExome-24v1-0_A1.bpm
+../9011_trio.ped
+CCGO_800944 in fs_ccgo_box5 = Content HumanExome-12v1-2_A.bpm
+CCGO_800945 in fs_ccgo_box5 = Content HumanExome-12v1-2_A.bpm
+CLIA_400044 in fs_clia_box1 = Content InfiniumExome-24v1-0_A1.bpm
+../9016_trio.ped
+CLIA_400048 in fs_clia_box1 = Content InfiniumExome-24v1-0_A1.bpm
+CLIA_400049 in fs_clia_box1 = Content InfiniumExome-24v1-0_A1.bpm
+CCGO_800793 in fs_ccgo_box2 = Content HumanExome-12v1-2_A.bpm
+../9019_trio1.ped
+CCGO_800948 in fs_ccgo_box5 = Content HumanExome-12v1-2_A.bpm
+CCGO_801004 in fs_ccgo_box6 = Content InfiniumExome-24v1-0_A1.bpm
+CLIA_400098 in fs_clia_box2 = Content InfiniumExome-24v1-0_A1.bpm
+../9019_trio2.ped
+CCGO_800948 in fs_ccgo_box5 = Content HumanExome-12v1-2_A.bpm
+CCGO_801004 in fs_ccgo_box6 = Content InfiniumExome-24v1-0_A1.bpm
+CLIA_400097 in fs_clia_box2 = Content InfiniumExome-24v1-0_A1.bpm
+../9020_trio1.ped
+CCGO_800986 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+CCGO_800734 in fs_ccgo_box1 = Content HumanExome-12v1-2_A.bpm
+CCGO_800984 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+../9020_trio2.ped
+CCGO_800986 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+CCGO_800984 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+CCGO_800985 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+../9030_trio1.ped
+CCGO_800980 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+CCGO_800977 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+CCGO_800976 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+../9030_trio2.ped
+CCGO_800979 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+CCGO_800977 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+CCGO_800976 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+../9034_trio1.ped
+CLIA_400095 in fs_clia_box2 = Content InfiniumExome-24v1-0_A1.bpm
+CLIA_400094 in fs_clia_box3 = Content InfiniumExome-24v1-0_A1.bpm
+CCGO_800990 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+../9034_trio2.ped
+CLIA_400071 in fs_clia_box3 = Content InfiniumExome-24v1-0_A1.bpm
+CLIA_400094 in fs_clia_box3 = Content InfiniumExome-24v1-0_A1.bpm
+CCGO_800990 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
+```
+
+So, in 9 out of my 18 fake trios I have mixed chips. Let's find a way to use only the intersection of SNPs in both chips in those cases. If we don't miss much, we might end up using the intersection config files for everybody. But let's see.
 
 ## TODO
 * Write scripts to run it for everybody, and then to test each CNV that looks denovo
