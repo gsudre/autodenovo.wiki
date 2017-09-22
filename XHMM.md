@@ -106,3 +106,13 @@ To answer this in the affirmative, we require that SQ R Q in the child and that 
 ```
 
 And then something similar for no diploid in kid but diploid in parents. We still have an issue with needing many samples, but we should have enough there.
+
+*09/22/2017*
+
+Let's run this with our data that we just got out of the GATK pipeline. It looks like it'll take about 1h per sample to run DepthOfCoverage, so let's swarm it:
+
+```
+while read s; do echo "bash ~/autodenovo/xhmm_get_DOC.sh $s" >> xhmm/swarm.DOC; done < sample_ids.txt
+cd xhmm
+swarm -f swarm.DOC -t 4 -g 55 --job-name xhmmDOC --logdir trash --time=48:00:00 --gres=lscratch:100
+```
