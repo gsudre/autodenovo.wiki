@@ -106,5 +106,6 @@ _NOTE_ that this GC file is exclusive to this array. We'll need to generate it a
 
 
 ## TODO
+* Write scripts to run it for everybody, and then to test each CNV that looks denovo
 * Play with hmm file to increase/decrease sensitivity of denovo findings
 * Make sure samples come from the same chip (or at least use intersecting configuration files when necessary)
