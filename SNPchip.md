@@ -49,7 +49,7 @@ chrs = vector()
 for (i in pos[2]) {
     chrs = c(chrs, sprintf('chr%s', i))
 }
-df=data.frame(chr=chrs,start=start,end=end, rsid=pos[,1])  # might need rsid later for merging
+df=data.frame(chr=chrs,start=start,end=end, rsid=pos[,1], pos=pos[,3])  # might need rsid and pos later for merging
 keep_me = df$chr!='chrMT' & df$chr!='chrXY' & df$chr!='chrX' & df$chr!='chrY'
 df = df[keep_me,]
 # compromising based on chromosome lengths based on error outputs from bedtools
