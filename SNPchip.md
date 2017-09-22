@@ -85,7 +85,26 @@ module load bedtools
 bedtools nuc -fi /fdb/igenomes/Homo_sapiens/UCSC/hg19/Sequence/WholeGenomeFasta/genome.fa -bed for_gc.bed > gc_content.txt
 ```
 
+And go back to R:
+
+```R
+gc=read.table('gc_content.txt')
+df = gc[,c(4,1,5,7)]
+df[,4] = df[,4]*100
+ write.table(df,file='HumanExome-12v1-2_A.h19.gcmodel',row.names=F,col.names=F,sep='\t',quote=F)
+```
+
+Now it's just a matter of re-running PennCNV:
+
+```
+detect_cnv.pl -test -hmm example.hmm -pfb HumanExome-12v1-2_A_MAF.pbf -log sampleall.log fs_ccgo_box4/CCGO_800986 fs_ccgo_box4/CCGO_800984 fs_ccgo_box1/CCGO_800734 -out 9020_trio1.adjusted.rawcnv -gcmodel HumanExome-12v1-2_A.h19.gcmodel
+```
+
+And the other commands stay the same.
+
+_NOTE_ that this GC file is exclusive to this array. We'll need to generate it again for other arrays! It's also a good idea to test the two different files, in case there are issues with this adjustment function.
+
+
 ## TODO
 * Play with hmm file to increase/decrease sensitivity of denovo findings
-* Play with GC adjustment 
 * Make sure samples come from the same chip (or at least use intersecting configuration files when necessary)
