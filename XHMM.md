@@ -116,3 +116,6 @@ while read s; do echo "bash ~/autodenovo/xhmm_get_DOC.sh $s" >> xhmm/swarm.DOC; 
 cd xhmm
 swarm -f swarm.DOC -t 4 -g 55 --job-name xhmmDOC --logdir trash --time=48:00:00 --gres=lscratch:100
 ```
+
+##TODO
+* Try different window (more targets, bigger matrix)
