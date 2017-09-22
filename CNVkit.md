@@ -57,5 +57,23 @@ It looks like I'll be able to use the same method from CNVnator for cnvkit calls
 
 We cannot use the same thing they do for PennCNV because the binomial approach requires the single nucleotide calls.
  
+### All fake families
+
+Let's run this with all our fake simplex families, swarming when needed. First, create the access files for hg19:
+
+```bash
+for w in 1 5 10 50 100; do
+   ../../software/cnvkit/cnvkit.py access /fdb/igenomes/Homo_sapiens/UCSC/hg19/Sequence/WholeGenomeFasta/genome.fa -s ${w}000 -o access-${w}kb.hg19.bed;
+done
+```
+
+Now, run all our samples, for the different windows:
+
+```bash
+while read s; do for w in 1 5 10 50 100; do echo "bash ~/autodenovo/cnvkit_full.sh $s $w" >> swarm.cnvkit; done; done < ../sample_ids.txt
+swarm -f swarm.cnvkit -t 6 -g 8 --job-name cnvkit --logdir trash --time=48:00:00 --gres=lscratch:10
+```
+
+
 ## TODO:
 * Run more subjects to get values for a denovo analysis
