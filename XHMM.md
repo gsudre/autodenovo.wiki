@@ -109,6 +109,8 @@ And then something similar for no diploid in kid but diploid in parents. We stil
 
 *09/22/2017*
 
+### All fake families
+
 Let's run this with our data that we just got out of the GATK pipeline. It looks like it'll take about 1h per sample to run DepthOfCoverage, so let's swarm it:
 
 ```
