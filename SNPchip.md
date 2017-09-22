@@ -67,7 +67,14 @@ df[df$chr=='chr20' & df$end > 63025520,]$end = 63025520
 df[df$chr=='chr21' & df$end > 48129895,]$end = 48129895
 df[df$chr=='chr10' & df$end > 135534747,]$end = 135534747
 df[df$chr=='chr1' & df$end > 249250621,]$end = 249250621
-df[df$chr=='chr15' & df$end > 102531392,]$end = 102531392
+df[df$chr=='chr2' & df$end > 243199373,]$end = 243199373
+df[df$chr=='chr3' & df$end > 198022430,]$end = 198022430
+df[df$chr=='chr7' & df$end > 159138663,]$end = 159138663
+df[df$chr=='chr4' & df$end > 191154276,]$end = 191154276
+df[df$chr=='chr6' & df$end > 171115067,]$end = 171115067
+df[df$chr=='chr9' & df$end > 141213431,]$end = 141213431
+df[df$chr=='chr14' & df$end > 107349540,]$end = 107349540
+df[df$chr=='chr11' & df$end > 135006516,]$end = 135006516
 write.table(df,file='for_gc.bed',row.names=F,col.names=F,sep='\t',quote=F)
 ```
 
