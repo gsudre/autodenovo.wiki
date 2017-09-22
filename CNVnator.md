@@ -113,11 +113,23 @@ They also did some previous filtering to only include CNVs that were longer than
 
 It would also be nice if we could estimate the number of probes (or something analogous to that), so we can compute a stats similar to what PennCNV does, and keep it constant across methods. Maybe that's something we can derive before the call command? Of course, it only makes sense for calls in the kid that are not in the parents, but still worth checking! 
 
+### All fake families
+Because of the work I had done before, adapting the previous script to the entire family wasn't a big deal. Then, we just swarm it:
+
+```bash
+while read s; do 
+   for w in 30 100 500; do 
+      echo "bash ~/autodenovo/cnvnator_full.sh $s $w" >> swarm.cnvnator;
+   done;
+done < ../sample_ids.txt
+
+swarm -f swarm.cnvnator -t 2 -g 16 --job-name cnvnator --logdir trash -m cnvnator --gres=lscratch:50
+```
+
 ## TODO
 * figure out best binsize to run. Would it be dependent on results? (e.g. optimize it to find denovo results?)
 * should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
-* do I want to play only with the usual chromossomes or the rest of the hg38 stuff as well?
-* run the procedure above with a few quartets to figure out denovo mutations
+* write script to figure out de novo mutations from trios
 
 
 
