@@ -184,7 +184,18 @@ CCGO_800990 in fs_ccgo_box4 = Content HumanExome-12v1-2_A.bpm
 
 So, in 9 out of my 18 fake trios I have mixed chips. Let's find a way to use only the intersection of SNPs in both chips in those cases. If we don't miss much, we might end up using the intersection config files for everybody. But let's see.
 
+Out of the 243346 SNPs in InfiniumExome and 244771 in HumanExome, 240953 are repeated. So, we should be OK. I'll operate with an intersection file from now on. Let's create the PFB file first:
+
+```bash
+comm -12 <(cut -f 1 HumanExome-12v1-2_A_MAF.txt | sort) <(cut -f 1 InfiniumExome-24v1-0_A1_PopulationReport_MAF.txt | sort) > unique_snps.txt
+while read s; do grep $s HumanExome-12v1-2_A_MAF.pbf >> filtered_MAF.pfb; done < unique_snps.txt
+while read s; do grep $s HumanExome-12v1-2_A.h19.gcmodel >> filtered.h19.gcmodel; done < unique_snps.txt
+```
+
+And let's check that we can still run PennCNV alright:
+
+TEST NEW SCRIPT IN AUTODENOVO
+
 ## TODO
 * Write scripts to run it for everybody, and then to test each CNV that looks denovo
 * Play with hmm file to increase/decrease sensitivity of denovo findings
-* Make sure samples come from the same chip (or at least use intersecting configuration files when necessary)
