@@ -71,7 +71,7 @@ Now, run all our samples, for the different windows:
 
 ```bash
 while read s; do for w in 1 5 10 50 100; do echo "bash ~/autodenovo/cnvkit_full.sh $s $w" >> swarm.cnvkit; done; done < ../sample_ids.txt
-swarm -f swarm.cnvkit -t 6 -g 8 --job-name cnvkit --logdir trash --time=48:00:00 --gres=lscratch:10
+swarm -f swarm.cnvkit -t 6 -g 16 --job-name cnvkit --logdir trash --time=48:00:00 --gres=lscratch:10
 ```
 
 
