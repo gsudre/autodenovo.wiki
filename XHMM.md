@@ -126,3 +126,4 @@ bash ~/autodenovo/xhmm_eval.sh
 
 ## TODO
 * Try different window (more targets, bigger matrix)
+* write script to find denovo mutations in trios
