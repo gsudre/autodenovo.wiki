@@ -18,3 +18,11 @@ In any case, this is the swarm:
 while read s; do echo "bash ~/autodenovo/run_gatk_upToSingleCalls.sh $s" >> swarm.bfs; done < sample_ids.txt
 swarm -f swarm.bfs -t 16 -g 55 --job-name gatk1 --logdir trash --time=48:00:00 --gres=lscratch:100
 ```  
+
+*09/22/2017*
+
+Then, to figure out who finished:
+
+```
+while read s; do if [ -e VCF/${s}/${s}.g.vcf.idx ]; then echo $s; fi; done < sample_ids.txt
+```
