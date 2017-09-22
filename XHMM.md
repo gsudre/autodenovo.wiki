@@ -117,5 +117,12 @@ cd xhmm
 swarm -f swarm.DOC -t 4 -g 55 --job-name xhmmDOC --logdir trash --time=48:00:00 --gres=lscratch:100
 ```
 
-##TODO
+And when the results are ready (use interactive node... it takes less than 1h):
+
+```
+cp /usr/local/apps/XHMM/2016-01-04/params.txt .
+bash ~/autodenovo/xhmm_eval.sh
+```
+
+## TODO
 * Try different window (more targets, bigger matrix)
