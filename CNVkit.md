@@ -76,4 +76,4 @@ swarm -f swarm.cnvkit -t 6 -g 8 --job-name cnvkit --logdir trash --time=48:00:00
 
 
 ## TODO:
-* Run more subjects to get values for a denovo analysis
+* write script to figure out de novo mutations from trios
