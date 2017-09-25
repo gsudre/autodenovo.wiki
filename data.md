@@ -35,4 +35,4 @@ Now that everyone finished running, it's time to do joint calling:
 bash ~/autodenovo/gatk_jointCalling.sh /data/NCR_SBRB/big_fake_simplex/sample_ids.txt
 ```
 
-Note that I might need to play with some of these parameters to make it run faster. At the moment I'm using a -c 32 --mem 120G interactive machine, but it doesn't look like it's going to finish on time. 50h prediction at the moment... 
+Note that I might need to play with some of these parameters to make it run faster. At the moment I'm using a -c 32 --mem 120G interactive machine, but it doesn't look like it's going to finish on time. 50h prediction at the moment :( Adding the multithread option brings it down to 6h, so not bad.
