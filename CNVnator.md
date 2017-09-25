@@ -123,7 +123,7 @@ while read s; do
    done;
 done < ../sample_ids.txt
 
-swarm -f swarm.cnvnator -t 2 -g 16 --job-name cnvnator --logdir trash -m cnvnator --gres=lscratch:50
+swarm -f swarm.cnvnator -t 2 -g 16 --job-name cnvnator --logdir trash -m cnvnator --gres=lscratch:50 --time=48:00:00
 ```
 
 ## TODO
