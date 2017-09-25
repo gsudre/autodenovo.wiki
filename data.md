@@ -15,7 +15,7 @@ Note that I could also use the mpileup vcf from denovogear in triodenovo, or eve
 In any case, this is the swarm:
 
 ```
-while read s; do echo "bash ~/autodenovo/run_gatk_upToSingleCalls.sh $s" >> swarm.bfs; done < sample_ids.txt
+while read s; do echo "bash ~/autodenovo/gatk_upToSingleCalls.sh $s" >> swarm.bfs; done < sample_ids.txt
 swarm -f swarm.bfs -t 16 -g 55 --job-name gatk1 --logdir trash --time=48:00:00 --gres=lscratch:100
 ```  
 
@@ -26,3 +26,13 @@ Then, to figure out who finished:
 ```
 while read s; do if [ -e VCF/${s}/${s}.g.vcf.idx ]; then echo $s; fi; done < sample_ids.txt
 ```
+
+*09/25/2017*
+
+Now that everyone finished running, it's time to do joint calling:
+
+```
+bash ~/autodenovo/gatk_jointCalling.sh /data/NCR_SBRB/big_fake_simplex/sample_ids.txt
+```
+
+Note that I might need to play with some of these parameters to make it run faster. At the moment I'm using a -c 32 --mem 120G interactive machine, but it doesn't look like it's going to finish on time. 50h prediction at the moment... 
