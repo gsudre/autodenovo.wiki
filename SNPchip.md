@@ -192,9 +192,17 @@ while read s; do grep $s HumanExome-12v1-2_A_MAF.pbf >> filtered_MAF.pfb; done <
 while read s; do grep $s HumanExome-12v1-2_A.h19.gcmodel >> filtered.h19.gcmodel; done < unique_snps.txt
 ```
 
-And let's check that we can still run PennCNV alright:
+*09/25/2017*
 
-TEST NEW SCRIPT IN AUTODENOVO
+Just because it takes less than 5 minutes to run a trio, let's run them in a for loop instead of swarming:
+
+```bash
+for t in `ls -1 *trio*ped | sed -e 's/\.ped//'`; do 
+   bash ~/autodenovo/penncnv_run_trio.sh $t;
+done
+``` 
+
+Now we're ready to check for de novo mutations.
 
 ## TODO
 * Write scripts to run it for everybody, and then to test each CNV that looks denovo
