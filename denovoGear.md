@@ -31,3 +31,10 @@ The question above should still be explored. For now, let's just use the recalib
 ```
 ../../software/denovogear-v1.1.1-Linux-x86_64/bin/dng dnm auto --ped ../9004_trio.ped --output_vcf 9004_dnm.vcf --vcf ../VCF/recalibrated_variants.vcf
 ```
+
+Then it's just a matter of running it for all trios:
+
+```
+while read t; do 
+../../software/denovogear-v1.1.1-Linux-x86_64/bin/dng dnm auto --ped ../${t}.ped --output_vcf ${t}_dnm.vcf --vcf ../VCF/recalibrated_variants.vcf; done < ../trio_ids.txt
+```
