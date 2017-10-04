@@ -69,13 +69,18 @@ Just finished running de novo calls using GATK, triodenovo and denovogear. Time 
 module load bcbio-nextgen
 ref_fa=/fdb/igenomes/Homo_sapiens/UCSC/hg19/Sequence/WholeGenomeFasta/genome.fa;
 while read t; do
-   bcbio-variation-recall ensemble --numpass 3 --names GATK,DeNovoGear,TrioDeNovo ${t}_ensemble.vcf $ref_fa ${t}_trio_hiConfDeNovo.vcf ../dng/${t}_trio_dnm.vcf ../triodenovo/${t}_trio_denovo.vcf;
+   bcbio-variation-recall ensemble --numpass 3 --names GATK,DeNovoGear,TrioDeNovo ${t}_ensemble.vcf $ref_fa ${t}_hiConfDeNovo.vcf ../dng/${t}_dnm.vcf ../triodenovo/${t}_denovo_v2.vcf;
    gunzip ${t}_ensemble.vcf.gz;
-   rm -rf ${t}_ensemble_work;
+   rm -rf ${t}_ensemble-work ${t}_ensemble.vcf.gz.tbi;
 done < ../trio_ids.txt
 ```
 
 But before we run the command above we need to fix something in the TrioDenovo VCFs... badly formatted header!!!
 
+```
+while read t; do
+   sed -e "s/Type\=Denovo\ Quality/Type=Float/g" ${t}_denovo.vcf > ${t}_denovo_v2.vcf
+done < ../trio_ids.txt
+```
 
 Then, the approach would be to find which (if any) variants are present across all affected trios. Then, if we are lucky, we can check the likelihood that those variants are also in the unaffected trios.  
