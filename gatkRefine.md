@@ -32,3 +32,13 @@ GATK -m ${gatk_memory} VariantAnnotator -R /fdb/GATK_resource_bundle/b37/human_g
 ```
 
 It's possible that some of the steps above might need only the trios, and not the quartets, so I'll need to test that.
+
+*10/04/2017*
+
+Let's swarm this to get denovo calls for all trios:
+
+```
+while read s; do echo "bash ~/autodenovo/gatk_refine.sh $s" >> swarm.refine; done < trio_ids.txt
+swarm -f swarm.refine -t 2 -g 10 --job-name gatkr --logdir trash --time=48:00:00 --gres=lscratch:100
+```
+
