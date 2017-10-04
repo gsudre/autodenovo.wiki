@@ -60,3 +60,14 @@ I can also play with those filtering/visualization options later. Let's give [[D
 *09/20/2017*
 
 Merging from lscratch was a lot faster. It took only a couple hours, while merging from /data took over 10h! So, we know what to do here (if not doing joint calling).
+
+*10/04/2017*
+
+Just finished running de novo calls using GATK, triodenovo and denovogear. Time to get ensemble calls, and start evaluating them. Do we need to filter more? Can we go ahead and compare the affected and non-affected siblings? first, we use bcbio-variation-recall to get an ensemble call:
+
+```
+module load bcbio-nextgen
+bcbio-variation-recall ensemble 9016_ensemble.vcf /fdb/igenomes/Homo_sapiens/UCSC/hg19/Sequence/WholeGenomeFasta/genome.fa 9016_trio_hiConfDeNovo.vcf ../dng/9016_trio_dnm.vcf ../triodenovo/9016_trio_denovo.vcf
+```
+
+Then, the approach would be to find which (if any) variants are present across all affected trios. Then, if we are lucky, we can check the likelihood that those variants are also in the unaffected trios.  
