@@ -131,5 +131,8 @@ swarm -f swarm.cnvnator -t 2 -g 16 --job-name cnvnator --logdir trash -m cnvnato
 * should we merge the root files and calculate stats on everything, or do it by subject and be able to specify different bin sizes?
 * write script to figure out de novo mutations from trios
 
+*11/02/2017*
+
+I'll likely stop trying to run CNVnator. Not only because the author seems to discourage its use for WES (see one of the issues tracked on github), but it has some weird hard codes, such as the need to have a 1000bp window during genotyping (not possible with some of our samples), and also it keeps on giving weird -1 errors in our genotype. I'll play with other tools for now and check if ti works better.
 
 
